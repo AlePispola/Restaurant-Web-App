@@ -1,0 +1,100 @@
+### LOGIN ADMIN
+POST http://localhost:3001/api/session
+Content-Type: application/json
+
+{
+  "username": "admin1@restaurant.it",
+  "password": "password_admin1" 
+}
+
+### LOGIN TOTP
+POST http://localhost:3001/api/session/totp
+Content-Type: application/json
+
+{
+  "code": "211035"
+}
+
+### LOGIN USER
+POST http://localhost:3001/api/session
+Content-Type: application/json
+
+{
+  "username": "user1@example.com",
+  "password": "password_user1" 
+}
+
+### LOGOUT
+DELETE http://localhost:3001/api/session
+
+### GET CURRENT SESSION
+GET http://localhost:3001/api/session/current
+
+# --- NUOVE API PER IL RISTORANTE ---
+
+### Get Menu Items (Base Dishes and Sizes)
+GET http://localhost:3001/api/menu/items
+Accept: application/json
+
+### Get Ingredients
+GET http://localhost:3001/api/ingredients
+Accept: application/json
+
+### Get Ingredient Incompatibilities
+GET http://localhost:3001/api/ingredients/incompatibilities
+Accept: application/json
+
+### Get Ingredient Dependencies
+GET http://localhost:3001/api/ingredients/dependencies
+Accept: application/json
+
+### Create New Order (Requires Authentication)
+POST http://localhost:3001/api/orders
+Content-Type: application/json
+
+{
+  "base_dish_id": 1,
+  "size_id": 2, 
+  "ingredients": [5, 6, 7] 
+}
+
+### Test Order with Too Many Ingredients (e.g., Small size with >3 ingredients)
+POST http://localhost:3001/api/orders
+Content-Type: application/json
+
+{
+  "base_dish_id": 1,
+  "size_id": 1,  
+  "ingredients": [1, 2, 3, 4] 
+}
+
+### Test Order with Incompatible Ingredients
+POST http://localhost:3001/api/orders
+Content-Type: application/json
+
+{
+  "base_dish_id": 1,
+  "size_id": 2,
+  "ingredients": [3, 4]
+}
+
+### Test Order with Missing Dependency
+POST http://localhost:3001/api/orders
+Content-Type: application/json
+
+{
+  "base_dish_id": 1,
+  "size_id": 2,
+  "ingredients": [2]
+}
+
+### Get All Orders for Authenticated User
+GET http://localhost:3001/api/orders
+Content-Type: application/json
+
+### Get a specific order for Authenticated User
+GET http://localhost:3001/api/orders/2
+Content-Type: application/json
+
+### Delete one order for 2FA-Authenticated User
+DELETE http://localhost:3001/api/orders/2
